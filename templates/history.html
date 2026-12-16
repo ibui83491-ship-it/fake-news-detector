@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card page-card">
+    <span class="eyebrow">Local storage</span>
+    <h1>Prediction History</h1>
+    <p class="subtitle">Recent predictions are stored in a local SQLite database so you can review what was checked and when.</p>
+
+    {% if records %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>News Text</th>
+                    <th>Result</th>
+                    <th>Confidence</th>
+                    <th>Date and Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.news_text[:180] }}{% if row.news_text|length > 180 %}...{% endif %}</td>
+                    <td>
+                        <span class="badge {% if row.prediction == 'REAL' %}badge-real{% else %}badge-fake{% endif %}">
+                            {{ row.prediction }}
+                        </span>
+                    </td>
+                    <td>{{ row.confidence }}%</td>
+                    <td>{{ row.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No predictions yet</h2>
+        <p>Use the Home page to submit news text. Your next prediction will appear here automatically.</p>
+        <a class="inline-button" href="{{ url_for('index') }}">Go to Home</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

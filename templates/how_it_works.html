@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card page-card">
+    <span class="eyebrow">Model pipeline</span>
+    <h1>How It Works</h1>
+    <p class="subtitle">The system follows a simple but effective text-classification pipeline from raw input to final prediction.</p>
+
+    <div class="pipeline visual-pipeline">
+        <div class="pipeline-step"><span class="icon">1</span><div><strong>User enters text</strong><p>Paste a news article, headline, or claim.</p></div></div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step"><span class="icon">2</span><div><strong>Preprocessing</strong><p>Normalize casing, remove noise, punctuation, and digits.</p></div></div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step"><span class="icon">3</span><div><strong>Stopword removal</strong><p>Filter common terms that add little signal.</p></div></div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step"><span class="icon">4</span><div><strong>TF-IDF vectorization</strong><p>Turn cleaned text into numerical features.</p></div></div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step"><span class="icon">5</span><div><strong>Model prediction</strong><p>Logistic Regression predicts the most likely class.</p></div></div>
+        <div class="pipeline-arrow">&rarr;</div>
+        <div class="pipeline-step"><span class="icon">6</span><div><strong>Output result</strong><p>Display REAL or FAKE with confidence percentage.</p></div></div>
+    </div>
+
+    <div class="content-grid three-col">
+        <article class="mini-card detail-card">
+            <h3>Input</h3>
+            <p>The user submits text from a suspicious article or claim.</p>
+        </article>
+        <article class="mini-card detail-card">
+            <h3>Feature engineering</h3>
+            <p>The text is transformed into a TF-IDF matrix that emphasizes informative words.</p>
+        </article>
+        <article class="mini-card detail-card">
+            <h3>Classification</h3>
+            <p>The trained model estimates which label best fits the writing pattern.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ page_title }} | Fake News Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="page-bg"></div>
+    <header class="site-header">
+        <nav class="navbar container-wide">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">FN</span>
+                <span>Fake News Detection</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="{{ url_for('index') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+                <li><a href="{{ url_for('about') }}" class="{% if request.path == '/about' %}active{% endif %}">About</a></li>
+                <li><a href="{{ url_for('how_it_works') }}" class="{% if request.path == '/how-it-works' %}active{% endif %}">How It Works</a></li>
+                <li><a href="{{ url_for('dataset') }}" class="{% if request.path == '/dataset' %}active{% endif %}">Dataset</a></li>
+                <li><a href="{{ url_for('history') }}" class="{% if request.path == '/history' %}active{% endif %}">History</a></li>
+                <li><a href="{{ url_for('dashboard') }}" class="{% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a></li>
+                <li><a href="{{ url_for('contact') }}" class="{% if request.path == '/contact' %}active{% endif %}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container-wide page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container-wide footer-content">
+            <p>Fake News Detection System built with Flask, TF-IDF, and Logistic Regression.</p>
+            <p>Local app URL: <code>http://127.0.0.1:5000</code></p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

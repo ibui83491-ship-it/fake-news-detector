@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card page-card">
+    <span class="eyebrow">Analytics</span>
+    <h1>Dashboard</h1>
+    <p class="subtitle">Track how many predictions have been made and how they are distributed between REAL and FAKE outcomes.</p>
+
+    <div class="stats-grid">
+        <article class="mini-card stat-card"><h3>Total Predictions</h3><p>{{ stats.total_predictions }}</p></article>
+        <article class="mini-card stat-card"><h3>Fake Predictions</h3><p>{{ stats.fake_predictions }}</p></article>
+        <article class="mini-card stat-card"><h3>Real Predictions</h3><p>{{ stats.real_predictions }}</p></article>
+    </div>
+
+    {% if has_predictions %}
+    <div class="chart-grid">
+        <div class="mini-card chart-card">
+            <h3>Pie Chart</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+        <div class="mini-card chart-card">
+            <h3>Bar Chart</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No chart data yet</h2>
+        <p>Once predictions are created from the Home page, the dashboard will visualize the results here.</p>
+    </div>
+    {% endif %}
+</section>
+
+<div
+    id="dashboard-data"
+    data-total="{{ stats.total_predictions }}"
+    data-fake="{{ stats.fake_predictions }}"
+    data-real="{{ stats.real_predictions }}"
+></div>
+{% endblock %}

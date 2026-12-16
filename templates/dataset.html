@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card page-card">
+    <span class="eyebrow">Training data</span>
+    <h1>Dataset</h1>
+    <p class="subtitle">This application uses the Fake and Real News Dataset from Kaggle for supervised model training.</p>
+
+    <div class="stats-grid">
+        <article class="mini-card stat-card"><h3>Total records</h3><p>{{ dataset_stats.total_records }}</p></article>
+        <article class="mini-card stat-card"><h3>Fake samples</h3><p>{{ dataset_stats.fake_count }}</p></article>
+        <article class="mini-card stat-card"><h3>Real samples</h3><p>{{ dataset_stats.real_count }}</p></article>
+    </div>
+
+    <div class="content-grid two-col">
+        <article class="mini-card detail-card">
+            <h2>Dataset columns</h2>
+            <div class="tags">
+                {% for column in dataset_stats.columns %}
+                <span class="tag">{{ column }}</span>
+                {% endfor %}
+            </div>
+        </article>
+        <article class="mini-card detail-card">
+            <h2>Source link</h2>
+            <p>The source dataset contains separate CSV files for fake and true news, which are merged during training.</p>
+            <p><a class="text-link" href="{{ dataset_stats.source_url }}" target="_blank" rel="noopener noreferrer">Open Kaggle dataset</a></p>
+        </article>
+    </div>
+</section>
+{% endblock %}

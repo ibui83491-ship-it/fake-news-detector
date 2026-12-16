@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-grid">
+    <article class="card hero-card">
+        <span class="eyebrow">Browser-based AI verification</span>
+        <h1>Fake News Detection System</h1>
+        <p class="subtitle">Paste any article, social post, or headline into the checker and get a machine learning-based prediction with confidence score in seconds.</p>
+        <div class="hero-points">
+            <div class="mini-card">
+                <h3>Instant classification</h3>
+                <p>Predict whether a piece of news is more likely to be REAL or FAKE.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Confidence scoring</h3>
+                <p>See the model confidence alongside class probabilities for both outcomes.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Tracked history</h3>
+                <p>Every prediction is stored locally for dashboard reporting and auditability.</p>
+            </div>
+        </div>
+    </article>
+
+    <article class="card predictor-card">
+        <h2>Check News</h2>
+        <p class="subtitle">Use the trained TF-IDF + Logistic Regression model to evaluate the text below.</p>
+
+        {% if not model_ready %}
+        <div class="alert error">
+            <p><strong>Model not loaded.</strong></p>
+            <p>{{ model_error }}</p>
+            <p>Train the model first using: <code>python model/train_model.py</code></p>
+        </div>
+        {% endif %}
+
+        <label for="news-input">News Text</label>
+        <textarea id="news-input" placeholder="Paste the full news text here for analysis..." rows="12"></textarea>
+
+        <div class="actions">
+            <button id="check-btn" {% if not model_ready %}disabled{% endif %}>Check News</button>
+            <span id="loading" class="hidden muted-text">Running prediction...</span>
+        </div>
+
+        <div id="result-box" class="result hidden">
+            <h2>Prediction Result</h2>
+            <p id="prediction-text"></p>
+            <p id="confidence-text"></p>
+            <div class="probability">
+                <div class="bar fake">
+                    <span>FAKE</span>
+                    <span id="fake-prob">0%</span>
+                </div>
+                <div class="bar real">
+                    <span>REAL</span>
+                    <span id="real-prob">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-box" class="alert error hidden"></div>
+    </article>
+</section>
+
+<section class="info-grid">
+    <article class="card compact-card">
+        <h2>What this system does</h2>
+        <p>This web app preprocesses the submitted text, removes stopwords and punctuation, converts it into TF-IDF vectors, and sends it through the trained classification model.</p>
+    </article>
+    <article class="card compact-card">
+        <h2>Where to go next</h2>
+        <p>Visit the About page for context, Dataset for source details, History for recent checks, and Dashboard for prediction statistics.</p>
+    </article>
+</section>
+{% endblock %}

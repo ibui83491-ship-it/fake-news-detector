@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card page-card">
+    <span class="eyebrow">Get in touch</span>
+    <h1>Contact</h1>
+    <p class="subtitle">Use this form to send feedback, questions, or suggestions about the Fake News Detection System.</p>
+
+    {% if confirmation %}
+    <div class="alert {% if 'Thank you' in confirmation %}success{% else %}error{% endif %}">{{ confirmation }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('contact') }}" method="post" class="form-grid">
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required value="{{ form_data.name }}" />
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required value="{{ form_data.email }}" />
+        </div>
+        <div class="full-width">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required>{{ form_data.message }}</textarea>
+        </div>
+        <div class="full-width">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

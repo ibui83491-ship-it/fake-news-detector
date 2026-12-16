@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card page-card">
+    <span class="eyebrow">Project overview</span>
+    <h1>About the Fake News Detection System</h1>
+    <p class="subtitle">This project helps users evaluate the credibility of online news content using natural language processing and machine learning.</p>
+
+    <div class="content-grid two-col">
+        <article class="mini-card detail-card">
+            <h2>What is fake news?</h2>
+            <p>Fake news is misleading, manipulated, or completely false information presented in the style of legitimate reporting. It often spreads quickly because sensational content attracts attention and shares.</p>
+        </article>
+        <article class="mini-card detail-card">
+            <h2>Why detection matters</h2>
+            <p>False information can influence elections, financial decisions, health behavior, and public trust. Detection tools help people pause and inspect questionable content before passing it along.</p>
+        </article>
+    </div>
+
+    <article class="mini-card detail-card">
+        <h2>Project goal</h2>
+        <p>The goal of this application is to provide a practical browser-based interface where users can submit text, receive a REAL or FAKE prediction, review confidence levels, and inspect historical usage through dashboards and reports.</p>
+    </article>
+
+    <h2>Technologies used</h2>
+    <div class="grid-cards tech-grid">
+        <article class="mini-card"><h3>Python</h3><p>Handles model training, preprocessing, and application logic.</p></article>
+        <article class="mini-card"><h3>Flask</h3><p>Provides routing, templates, APIs, and page rendering on the backend.</p></article>
+        <article class="mini-card"><h3>Machine Learning</h3><p>Learns patterns that distinguish credible and misleading news content.</p></article>
+        <article class="mini-card"><h3>TF-IDF</h3><p>Converts raw text into weighted term features for the classifier.</p></article>
+        <article class="mini-card"><h3>Logistic Regression</h3><p>Produces the final binary prediction and confidence scores.</p></article>
+    </div>
+</section>
+{% endblock %}
